@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffe6eb, #ffc1d3);
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  h1 {
+    color: #e6005c;
+    font-size: 2.5em;
+    text-shadow: 2px 2px 4px white;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  p {
+    color: #d63384;
+    font-size: 1.2em;
+    text-align: center;
+    max-width: 500px;
+    margin-bottom: 30px;
+  }
+
+  /* Teddy made with CSS */
+  .teddy-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .teddy-body {
+    position: relative;
+    width: 180px;
+    height: 160px;
+    background: #ffb6c1;
+    border-radius: 50% 50% 40% 40%;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .ear {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: #ffb6c1;
+    border-radius: 50%;
+    top: -25px;
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+  }
+
+  .ear.left {
+    left: -30px;
+  }
+
+  .ear.right {
+    right: -30px;
+  }
+
+  .face {
+    position: absolute;
+    width: 100px;
+    height: 80px;
+    background: #ffe6eb;
+    border-radius: 50%;
+    top: 35px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .eye {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: #7a0046;
+    border-radius: 50%;
+    top: 55px;
+  }
+
+  .eye.left {
+    left: 60px;
+  }
+
+  .eye.right {
+    right: 60px;
+  }
+
+  .nose {
+    position: absolute;
+    width: 20px;
+    height: 14px;
+    background: #e6005c;
+    border-radius: 50%;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .mouth {
+    position: absolute;
+    top: 85px;
+    left: 50%;
+    width: 30px;
+    height: 20px;
+    border-bottom: 3px solid #e6005c;
+    border-radius: 0 0 50% 50%;
+    transform: translateX(-50%);
+  }
+
+  .ribbon {
+    position: absolute;
+    bottom: -20px;
+    background: #ff3366;
+    color: white;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 1.2em;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+    transition: 0.3s;
+    z-index: 2;
+  }
+
+  .ribbon:hover {
+    background: #ff668c;
+    transform: scale(1.1);
+  }
+
+  /* Popup card */
+  .popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    z-index: 10;
+    transition: transform 0.4s ease;
+  }
+
+  .popup.active {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  .popup h2 {
+    color: #ff3366;
+  }
+
+  .popup p {
+    color: #d63384;
+  }
+
+  .hearts {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -10px;
+    color: rgba(255, 0, 102, 0.7);
+    animation: floatUp 6s infinite ease-in;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-800px) scale(0);
+      opacity: 0;
+    }
+  }
+
+  /* Kiss animation */
+  .kiss {
+    font-size: 2em;
+    animation: kissMove 1s ease-in-out infinite alternate;
+  }
+
+  @keyframes kissMove {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.3) rotate(10deg); }
+  }
+</style>
+</head>
+<body>
+
+<h1>I'm Really Sorry, My Love ❤️</h1>
+<p>You’re the best girlfriend ever — my sunshine, my peace, my everything.<br>
+ sowwiee chikiii , I can’t stand to see you upset 😔</p>
+
+<div class="teddy-container">
+  <div class="teddy-body">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="face"></div>
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="nose"></div>
+    <div class="mouth"></div>
+  </div>
+  <div class="ribbon" id="ribbonBtn">🎀 Click Here 🎀</div>
+</div>
+
+<div class="popup" id="popupCard">
+  <h2>Sending 1000 Online Kisses 💋</h2>
+  <p class="kiss">💋💋💋💋💋💋💋💋💋💋</p>
+</div>
+
+<div class="hearts" id="heartsContainer"></div>
+
+<script>
+  const ribbon = document.getElementById('ribbonBtn');
+  const popup = document.getElementById('popupCard');
+  const heartsContainer = document.getElementById('heartsContainer');
+
+  ribbon.addEventListener('click', () => {
+    popup.classList.add('active');
+
+    // Generate hearts for animation
+    for (let i = 0; i < 20; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.innerHTML = '❤️';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+      heartsContainer.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }
+  });
+
+  // Random floating hearts in background
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '💖';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 8000);
+  }, 800);
+</script>
+
+</body>
+</html>
